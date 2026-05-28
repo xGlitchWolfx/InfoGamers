@@ -1,0 +1,31 @@
+<ion-content class="screen welcome-screen" fullscreen>
+  <main class="welcome-shell">
+    <section class="hero glass-panel">
+      <div class="hero-copy">
+        <span class="eyebrow">Proyecto Politecnico</span>
+        <h1>InfoGamers</h1>
+        <p>Videojuegos y cultura gamer!</p>
+        <small>Encuestas, mapas y estadisticas del campus en una sola app.</small>
+      </div>
+
+      <div class="hero-actions">
+        <ion-button routerLink="/auth" class="primary-action">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Iniciar sesion
+        </ion-button>
+        <ion-button routerLink="/auth" fill="clear" class="ghost-action">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          Crear cuenta
+        </ion-button>
+      </div>
+    </section>
+
+    <section class="preview-card">
+      <div>
+        <strong>Stats del campus</strong>
+        <span>Juegos, edades, generos y ubicaciones</span>
+      </div>
+      <ion-icon name="arrow-forward-outline"></ion-icon>
+    </section>
+  </main>
+</ion-content>

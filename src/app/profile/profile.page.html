@@ -1,0 +1,56 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="screen page-content" fullscreen>
+  <main class="profile-layout">
+    <section class="profile-card glass-panel">
+      <div class="avatar-wrap">
+        <img [src]="profile.avatar" alt="Foto de perfil" />
+        <ion-button size="small">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Cambiar foto
+        </ion-button>
+      </div>
+
+      <div class="profile-copy">
+        <span>{{ profile.role === 'admin' ? 'Administrador' : 'Usuario' }}</span>
+        <h1>{{ profile.nickname }}</h1>
+        <p>{{ profile.bio }}</p>
+      </div>
+    </section>
+
+    <section class="editor-card glass-panel">
+      <label>
+        <span>Nickname</span>
+        <ion-input [(ngModel)]="profile.nickname"></ion-input>
+      </label>
+
+      <label>
+        <span>Edad</span>
+        <ion-input [(ngModel)]="profile.age" type="number"></ion-input>
+      </label>
+
+      <label class="wide">
+        <span>Biografia</span>
+        <ion-textarea [(ngModel)]="profile.bio"></ion-textarea>
+      </label>
+
+      <div class="profile-actions wide">
+        <ion-button class="save-button" (click)="save()">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Guardar perfil
+        </ion-button>
+        <ion-button fill="clear" routerLink="/welcome">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          Cerrar sesion
+        </ion-button>
+      </div>
+    </section>
+  </main>
+</ion-content>

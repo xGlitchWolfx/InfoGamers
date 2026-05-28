@@ -1,0 +1,69 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Juegos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="screen page-content" fullscreen>
+  <main class="games-layout">
+    <section class="games-head glass-panel">
+      <div>
+        <span class="eyebrow">RAWG API</span>
+        <h1>Busca videojuegos</h1>
+        <p>Por defecto la galeria esta vacia. Las tarjetas aparecen cuando buscas por letra, genero o nombre.</p>
+        <small>{{ apiNote }}</small>
+      </div>
+
+      <div class="search-row">
+        <label class="search-box">
+          <ion-icon name="search-outline"></ion-icon>
+          <ion-input
+            [(ngModel)]="query"
+            (ngModelChange)="searchGames()"
+            placeholder="Buscar juego o genero"
+          ></ion-input>
+        </label>
+        <ion-select [(ngModel)]="genre" (ngModelChange)="searchGames()" interface="popover">
+          @for (item of genres; track item) {
+            <ion-select-option [value]="item">{{ item }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+    </section>
+
+    @if (loading) {
+      <section class="empty-state glass-panel">
+        <ion-icon name="search-outline"></ion-icon>
+        <h2>Buscando en RAWG</h2>
+        <p>Consultando catalogo de videojuegos...</p>
+      </section>
+    } @else if (results.length === 0) {
+      <section class="empty-state glass-panel">
+        <ion-icon name="search-outline"></ion-icon>
+        <h2>Sin resultados visibles</h2>
+        <p>Escribe algo o elige un genero para mostrar tarjetas de juegos.</p>
+      </section>
+    } @else {
+      <section class="game-grid">
+        @for (game of results; track game.title) {
+          <article class="game-card glass-panel">
+            <img [src]="game.image" [alt]="game.title" />
+            <div class="game-info">
+              <span>{{ game.genre }} · {{ game.platform }}</span>
+              <h2>{{ game.title }}</h2>
+              <p>{{ game.description }}</p>
+              <strong><ion-icon name="star-outline"></ion-icon>{{ game.rating }}</strong>
+            </div>
+          </article>
+        }
+      </section>
+    }
+
+    @if (errorMessage) {
+      <p class="api-error">{{ errorMessage }}</p>
+    }
+  </main>
+</ion-content>

@@ -1,0 +1,174 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+:root {
+  --ion-background-color: #070d16;
+  --ion-text-color: #f3fbff;
+  --ion-color-primary: #10b981;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  background: #070d16;
+}
+
+.screen {
+  --background:
+    radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.22), transparent 28%),
+    radial-gradient(circle at 86% 4%, rgba(110, 231, 183, 0.16), transparent 30%),
+    linear-gradient(135deg, #070d16 0%, #101827 48%, #0b1220 100%);
+}
+
+.page-content {
+  --padding-top: 0;
+}
+
+.glass-panel {
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(134, 239, 172, 0.14);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+}
+
+.app-header ion-toolbar {
+  --background: rgba(7, 13, 22, 0.78);
+  --color: #f3fbff;
+  --border-width: 0;
+  backdrop-filter: blur(16px);
+}
+
+.app-header ion-title {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+ion-menu {
+  --width: 286px;
+  --background: rgba(8, 14, 24, 0.92);
+}
+
+.menu-panel {
+  --background:
+    radial-gradient(circle at 12% 4%, rgba(16, 185, 129, 0.22), transparent 28%),
+    rgba(8, 14, 24, 0.95);
+}
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 18px 18px;
+}
+
+.menu-brand strong {
+  display: block;
+  color: #f3fbff;
+  font-size: 1.12rem;
+}
+
+.menu-brand p {
+  margin: 3px 0 0;
+  color: #88a2b5;
+  font-size: 0.82rem;
+}
+
+.brand-orb {
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10b981, #6ee7b7);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.42);
+}
+
+ion-menu ion-list {
+  background: transparent;
+  padding: 8px 10px;
+}
+
+ion-menu ion-item {
+  --background: transparent;
+  --color: #b9cce0;
+  --border-radius: 14px;
+  margin: 4px 0;
+  font-weight: 700;
+}
+
+ion-menu ion-item.active-link {
+  --background: rgba(16, 185, 129, 0.18);
+  --color: #effcff;
+}
+
+ion-menu ion-icon {
+  color: #86efac;
+}
+
+.logout-link {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 14px;
+  color: #ecfdf5;
+  background: rgba(16, 185, 129, 0.12);
+  font: inherit;
+  font-weight: 800;
+}
+
+ion-button {
+  text-transform: none;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+@media (max-width: 520px) {
+  .glass-panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+}
+

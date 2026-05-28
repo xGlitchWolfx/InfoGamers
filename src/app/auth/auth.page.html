@@ -1,0 +1,56 @@
+<ion-content class="screen auth-screen" fullscreen>
+  <section class="splash-layer" [class.splash-out]="splashDone">
+    <div class="splash-mark">
+      <ion-icon name="game-controller-outline"></ion-icon>
+    </div>
+    <h1>InfoGamers</h1>
+    <p>Videojuegos y cultura gamer!</p>
+    <span>Proyecto politecnico</span>
+  </section>
+
+  <main class="auth-shell" [class.auth-visible]="splashDone">
+    <section class="auth-card glass-panel">
+      <div class="auth-header">
+        <div class="mini-brand">
+          <ion-icon name="game-controller-outline"></ion-icon>
+          <strong>InfoGamers</strong>
+        </div>
+        <span>{{ mode === 'login' ? 'Bienvenido de vuelta' : 'Crea tu cuenta gamer' }}</span>
+        <h1>{{ mode === 'login' ? 'Entrar' : 'Registro' }}</h1>
+      </div>
+
+      <div class="mode-switch" [class.register-mode]="mode === 'register'">
+        <span class="switch-pill"></span>
+        <button type="button" [class.active]="mode === 'login'" (click)="setMode('login')">
+          Login
+        </button>
+        <button type="button" [class.active]="mode === 'register'" (click)="setMode('register')">
+          Register
+        </button>
+      </div>
+
+      <form class="auth-form">
+        @if (mode === 'register') {
+          <label>
+            <span>Nickname</span>
+            <ion-input placeholder="Tu alias gamer"></ion-input>
+          </label>
+        }
+
+        <label>
+          <span>Email</span>
+          <ion-input type="email" placeholder="correo@campus.edu"></ion-input>
+        </label>
+
+        <label>
+          <span>Password</span>
+          <ion-input type="password" placeholder="Minimo 6 caracteres"></ion-input>
+        </label>
+
+        <ion-button class="submit-button" (click)="continueWithoutFirebase()">
+          {{ mode === 'login' ? 'Iniciar sesion' : 'Crear cuenta' }}
+        </ion-button>
+      </form>
+    </section>
+  </main>
+</ion-content>

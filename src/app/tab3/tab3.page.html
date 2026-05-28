@@ -1,0 +1,91 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Encuesta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="screen page-content" fullscreen>
+  <main class="survey-layout">
+    <section class="glass-panel survey-head">
+      <span class="eyebrow">Solo admin</span>
+      <h1>Nueva encuesta gamer</h1>
+      <p>Esta pagina quedara invisible para usuarios normales cuando conectemos Firebase y roles reales.</p>
+    </section>
+
+    <form class="glass-panel survey-form">
+      <label>
+        <span>Nombre o alias</span>
+        <ion-input placeholder="Ej: Alex"></ion-input>
+      </label>
+
+      <label>
+        <span>Edad aproximada</span>
+        <ion-select placeholder="Seleccionar">
+          @for (age of ageRanges; track age) {
+            <ion-select-option [value]="age">{{ age }}</ion-select-option>
+          }
+        </ion-select>
+      </label>
+
+      <label>
+        <span>Rol</span>
+        <ion-select placeholder="Seleccionar">
+          @for (role of roles; track role) {
+            <ion-select-option [value]="role">{{ role }}</ion-select-option>
+          }
+        </ion-select>
+      </label>
+
+      <label>
+        <span>Videojuego favorito</span>
+        <ion-input placeholder="Ej: Minecraft"></ion-input>
+      </label>
+
+      <label>
+        <span>Plataforma</span>
+        <ion-select placeholder="Seleccionar">
+          @for (platform of platforms; track platform) {
+            <ion-select-option [value]="platform">{{ platform }}</ion-select-option>
+          }
+        </ion-select>
+      </label>
+
+      <label>
+        <span>Genero favorito</span>
+        <ion-select placeholder="Seleccionar">
+          @for (genre of genres; track genre) {
+            <ion-select-option [value]="genre">{{ genre }}</ion-select-option>
+          }
+        </ion-select>
+      </label>
+
+      <label class="wide">
+        <span>Comentario breve</span>
+        <ion-textarea placeholder="Algo que haya dicho la persona encuestada"></ion-textarea>
+      </label>
+
+      <div class="action-strip wide">
+        <ion-button fill="clear">
+          <ion-icon name="location-outline" slot="start"></ion-icon>
+          GPS
+        </ion-button>
+        <ion-button fill="clear">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Foto
+        </ion-button>
+        <ion-button fill="clear">
+          <ion-icon name="search-outline" slot="start"></ion-icon>
+          Buscar juego
+        </ion-button>
+      </div>
+
+      <ion-button class="save-button wide">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar encuesta
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

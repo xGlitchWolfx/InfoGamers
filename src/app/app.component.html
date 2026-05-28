@@ -1,0 +1,52 @@
+<ion-app>
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-content class="menu-panel">
+      <div class="menu-brand">
+        <span class="brand-orb"></span>
+        <div>
+          <strong>InfoGamers</strong>
+          <p>Campus gaming survey</p>
+        </div>
+      </div>
+
+      <ion-list lines="none">
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="/app/stats" routerLinkActive="active-link">
+            <ion-icon name="bar-chart-outline" slot="start"></ion-icon>
+            <ion-label>Stats</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="/app/games" routerLinkActive="active-link">
+            <ion-icon name="game-controller-outline" slot="start"></ion-icon>
+            <ion-label>Juegos</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+
+        @if (session.isAdmin()) {
+          <ion-menu-toggle auto-hide="true">
+            <ion-item routerLink="/app/survey" routerLinkActive="active-link">
+              <ion-icon name="reader-outline" slot="start"></ion-icon>
+              <ion-label>Encuesta</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        }
+
+        <ion-menu-toggle auto-hide="true">
+          <ion-item routerLink="/app/profile" routerLinkActive="active-link">
+            <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+            <ion-label>Perfil</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+
+      <button class="logout-link" type="button" routerLink="/welcome">
+        <ion-icon name="log-out-outline"></ion-icon>
+        Cerrar sesion
+      </button>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</ion-app>

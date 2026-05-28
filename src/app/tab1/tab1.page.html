@@ -1,0 +1,106 @@
+<ion-header class="app-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Stats</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="screen page-content" fullscreen>
+  <main class="stats-layout">
+    <section class="stats-hero glass-panel">
+      <div>
+        <span class="eyebrow">Panel del campus</span>
+        <h1>Lectura gamer en tiempo real</h1>
+        <p>Resumen visual de juegos favoritos, generos, plataformas, edades y zonas del campus.</p>
+      </div>
+      <div class="hero-metrics">
+        <article>
+          <ion-icon name="people-outline"></ion-icon>
+          <strong>50</strong>
+          <span>Encuestas meta</span>
+        </article>
+        <article>
+          <ion-icon name="trophy-outline"></ion-icon>
+          <strong>20</strong>
+          <span>Juegos distintos</span>
+        </article>
+        <article>
+          <ion-icon name="location-outline"></ion-icon>
+          <strong>50</strong>
+          <span>Ubicaciones</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="map-card glass-panel">
+      <div class="section-title">
+        <h2>Mapa de pins</h2>
+        <span>Campus politecnico</span>
+      </div>
+      <div class="campus-map">
+        <span class="pin pin-a"></span>
+        <span class="pin pin-b"></span>
+        <span class="pin pin-c"></span>
+        <span class="pin pin-d"></span>
+        <strong>Patio central</strong>
+        <em>Biblioteca</em>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <article class="glass-panel chart-card">
+        <div class="section-title">
+          <h2>Generos favoritos</h2>
+          <span>Distribucion</span>
+        </div>
+        <div class="donut"></div>
+        <div class="legend">
+          <span><i class="c1"></i>Accion 38%</span>
+          <span><i class="c2"></i>RPG 24%</span>
+          <span><i class="c3"></i>Deportes 18%</span>
+          <span><i class="c4"></i>Otros 20%</span>
+        </div>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="section-title">
+          <h2>Juegos mas jugados</h2>
+          <span>Top 4</span>
+        </div>
+        <div class="bars">
+          <span style="--w: 92%"><b>Valorant</b></span>
+          <span style="--w: 76%"><b>Genshin</b></span>
+          <span style="--w: 68%"><b>Minecraft</b></span>
+          <span style="--w: 52%"><b>FIFA</b></span>
+        </div>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="section-title">
+          <h2>Edad por genero</h2>
+          <span>Rangos activos</span>
+        </div>
+        <div class="mini-table">
+          <span>18-22</span><strong>Accion / RPG</strong>
+          <span>23-29</span><strong>Estrategia</strong>
+          <span>30-40</span><strong>Deportes</strong>
+        </div>
+      </article>
+
+      <article class="glass-panel chart-card">
+        <div class="section-title">
+          <h2>Plataformas</h2>
+          <span>Preferencia</span>
+        </div>
+        <div class="bars compact">
+          <span style="--w: 84%"><b>Movil</b></span>
+          <span style="--w: 71%"><b>PC</b></span>
+          <span style="--w: 46%"><b>Consola</b></span>
+          <span style="--w: 28%"><b>Navegador</b></span>
+        </div>
+      </article>
+    </section>
+  </main>
+</ion-content>
